@@ -36,6 +36,7 @@ static Config parse_args(int argc, char** argv){
     Config c;
     //loop through each arguement
     for(int i = 1; i < argc; ++i){
+        std::cout << "arg: " << argv[i] << std::endl; //print arg
         std::string a = argv[i];
         if(a == "--full"){
             c.full = true;
