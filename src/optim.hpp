@@ -35,3 +35,37 @@ struct SGD : Optimiser{
         }
     }
 };
+
+//Adam optimiser
+struct Adam : Optimiser {
+    double learning_rate;
+    double b1;
+    double b2;
+    double eps;
+    long t;
+
+    Adam(double learning_rate = 1e-3, double b1 = 0.9, double b2 = 0.999, double eps = 1e-8)
+        : learning_rate(learning_rate), b1(b1), b2(b2), eps(eps), t(0) {}
+
+    void step(const std::vector<Param*>& ps) override {
+        ++t;
+        const double c1 = 1.0 - std::pow(b1, static_cast<double>(t));
+        const double c2 = 1.0 - std::pow(b2, static_cast<double>(t));
+
+        for(std::size_t k = 0; k < ps.size(); ++k){
+            Param* p = ps[k];
+            if(p ->m.data.empty()){
+                p->m = Matrix(p->value.rows, p->value.cols, 0.0);
+                p->v = Matrix(p->value.rows, p->value.cols, 0.0);
+            }
+            for(std::size_t i = 0; i < p->value.data.size(); ++i){
+                const double g = p->grad.data[i];
+                p->m.data[i] = b1 * p->m.data[i] + (1.0 - b1) * g;
+                p->v.data[i] = b2 * p->v.data[i] + (1.0 - b2) * g * g;
+                const double mh = p->m.data[i] / c1;
+                const double vh = p->v.data[i] / c2;
+                p->value.data[i] -= learning_rate * mh / (std::sqrt(vh) + eps);
+            }
+        }
+    }
+};
