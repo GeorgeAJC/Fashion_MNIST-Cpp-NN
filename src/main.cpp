@@ -166,9 +166,9 @@ int main(int argc, char** argv){
             opt.reset(new SGD(cfg.learning_rate, 0.0));
         }else if(cfg.optimiser == "momentum"){
             opt.reset(new SGD(cfg.learning_rate, 0.9));
-        }//else{ //Adam optimiser that hasn't been implemented yet
-        //    opt.reset(new Adam(cfg.learning_rate));
-        //}
+        }else{ //Adam optimiser that hasn't been implemented yet
+            opt.reset(new Adam(cfg.learning_rate));
+        }
 
         //check if csv is opened sucessfully and write header
         std::ofstream csv(cfg.out.c_str());
