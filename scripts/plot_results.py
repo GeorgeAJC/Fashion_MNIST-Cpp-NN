@@ -26,3 +26,19 @@ def plot_curves(pairs, out="results/curves.png"):
     ax[1].legend()
     fig.tight_layout()
     fig.savefig(out, dpi=150)
+
+def plot_confusion(path="results/confusion_matrix.csv", out="result/confusion_matrix.png"):
+    cm = np.loadtxt(path, delimiter=",")
+    fig, ax = plt.subplots(figsize=(7, 6))
+    ax.imshow(cm, cmap="Blues")
+    ax.set_xticks(range(10))
+    ax.set_yticks(range(10))
+    ax.set_xtickslabels(classes, rotation=45, ha="right")
+    ax.set_yticklabels(classes)
+    ax.set_xlabel("predicted")
+    ax.set_ylabel("true")
+    for i in range(10):
+        for j in range(10):
+            ax.text(j, i, int(cm[i, j]), ha="center", va="center", fontsize=7)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150)
