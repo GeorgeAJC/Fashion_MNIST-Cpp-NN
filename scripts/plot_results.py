@@ -42,3 +42,7 @@ def plot_confusion(path="results/confusion_matrix.csv", out="result/confusion_ma
             ax.text(j, i, int(cm[i, j]), ha="center", va="center", fontsize=7)
     fig.tight_layout()
     fig.savefig(out, dpi=150)
+
+if __name__ == "__main__":
+    plot_curves([("SGD", "results/sgd.csv"), ("Momentum", "results/momentum.csv"), ("Adam", "results/adam.csv")])
+    plot_confusion()
