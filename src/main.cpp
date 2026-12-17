@@ -148,7 +148,7 @@ int main(int argc, char** argv){
         if(cfg.initialiser == "naive"){
             init = Init::Naive;
         }else if(cfg.initialiser == "small"){
-            init = Init::Naive;
+            init = Init::Small;
         }
 
         //create network
