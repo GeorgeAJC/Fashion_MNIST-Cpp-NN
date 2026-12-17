@@ -27,7 +27,7 @@ def plot_curves(pairs, out="results/curves.png"):
     fig.tight_layout()
     fig.savefig(out, dpi=150)
 
-def plot_confusion(path="results/confusion_matrix.csv", out="result/confusion_matrix.png"):
+def plot_confusion(path="results/confusion_matrix.csv", out="results/confusion_matrix.png"):
     cm = np.loadtxt(path, delimiter=",")
     fig, ax = plt.subplots(figsize=(7, 6))
     ax.imshow(cm, cmap="Blues")
