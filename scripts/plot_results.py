@@ -33,7 +33,7 @@ def plot_confusion(path="results/confusion_matrix.csv", out="result/confusion_ma
     ax.imshow(cm, cmap="Blues")
     ax.set_xticks(range(10))
     ax.set_yticks(range(10))
-    ax.set_xtickslabels(classes, rotation=45, ha="right")
+    ax.set_xticklabels(classes, rotation=45, ha="right")
     ax.set_yticklabels(classes)
     ax.set_xlabel("predicted")
     ax.set_ylabel("true")
