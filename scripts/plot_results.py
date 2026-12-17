@@ -45,4 +45,5 @@ def plot_confusion(path="results/confusion_matrix.csv", out="result/confusion_ma
 
 if __name__ == "__main__":
     plot_curves([("SGD", "results/sgd.csv"), ("Momentum", "results/momentum.csv"), ("Adam", "results/adam.csv")])
+    plot_curves([("He", "results/init_he.csv"), ("Small", "results/init_small.csv"), ("Naive", "results/init_naive.csv")], out="results/init_ablation_curves.png")
     plot_confusion()
